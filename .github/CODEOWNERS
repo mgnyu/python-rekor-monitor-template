@@ -5,9 +5,7 @@
 *                         @mgnyu
 
 # Verification logic: changes here can let forged artifacts pass
-/main.py                  @mgnyu
-/merkle_proof.py          @mgnyu
-/util.py                  @mgnyu
+/src/                     @mgnyu
 
 # Supply-chain and security configuration
 /pyproject.toml           @mgnyu

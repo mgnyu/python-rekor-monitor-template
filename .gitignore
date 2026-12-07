@@ -24,3 +24,7 @@ env/
 debug_output/
 log_entry.json
 checkpoint.json
+
+# release artifacts: attached to GitHub releases, not committed
+*.cdx.json
+*.sigstore.json
