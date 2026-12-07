@@ -10,7 +10,13 @@ Built for NYU CS-GY 9223 Software Supply Chain Security.
 
 ## Installation
 
-Requires Python 3.10+ and [Poetry](https://python-poetry.org/).
+Requires Python 3.10+.
+
+```bash
+pip install python-rekor-monitor-mg8207
+```
+
+To work on the code instead, use [Poetry](https://python-poetry.org/):
 
 ```bash
 git clone https://github.com/mgnyu/python-rekor-monitor-template.git
@@ -22,17 +28,19 @@ poetry install
 
 ```bash
 # Print the latest checkpoint
-poetry run python main.py -c
+rekor-monitor -c
 
 # Verify that artifact.md is signed and included in the log at a given index
-poetry run python main.py --inclusion 3078593138 --artifact artifact.md
+rekor-monitor --inclusion 3078593138 --artifact artifact.md
 
 # Verify an older checkpoint is consistent with the latest one
-poetry run python main.py --consistency \
+rekor-monitor --consistency \
   --tree-id 1193050959916656506 \
   --tree-size 5114308 \
   --root-hash aa9f28964e1205576a05cbc6b66222124142b9fb15d803f55d8cbb1d74e766d7
 ```
+
+From a source checkout, put `poetry run` before each command.
 
 Add `-d` to any command for debug output. Debug JSON is written to `debug_output/`.
 
@@ -64,18 +72,19 @@ The hook needs the [trufflehog](https://github.com/trufflesecurity/trufflehog#fl
 | Security scan | `poetry run bandit -c pyproject.toml -r .` |
 | Tests + coverage | `poetry run pytest` (HTML report in `htmlcov/`) |
 
-All tool settings live in `pyproject.toml`. See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and [SECURITY.md](SECURITY.md) to report a vulnerability.
+All tool settings live in `pyproject.toml`. See [CONTRIBUTING.md](https://github.com/mgnyu/python-rekor-monitor-template/blob/main/CONTRIBUTING.md) before opening a pull request, and [SECURITY.md](https://github.com/mgnyu/python-rekor-monitor-template/blob/main/SECURITY.md) to report a vulnerability.
 
 ## Project layout
 
 ```
-main.py            CLI and Rekor API calls
-merkle_proof.py    RFC 6962 inclusion and consistency proof verification
-util.py            certificate and signature helpers
-scripts/           helper that creates artifact.md
-tests/             pytest suite (Rekor is mocked; no network needed)
+src/python_rekor_monitor/
+  main.py            CLI and Rekor API calls
+  merkle_proof.py    RFC 6962 inclusion and consistency proof verification
+  util.py            certificate and signature helpers
+scripts/             helper that creates artifact.md
+tests/               pytest suite (Rekor is mocked; no network needed)
 ```
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/mgnyu/python-rekor-monitor-template/blob/main/LICENSE)

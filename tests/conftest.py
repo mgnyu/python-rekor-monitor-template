@@ -7,8 +7,8 @@ from typing import Any
 import pytest
 import requests
 
-import main
-from merkle_proof import DefaultHasher
+from python_rekor_monitor import main
+from python_rekor_monitor.merkle_proof import DefaultHasher
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 

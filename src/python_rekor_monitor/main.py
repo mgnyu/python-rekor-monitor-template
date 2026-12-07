@@ -9,14 +9,14 @@ from typing import Any
 
 import requests
 
-from merkle_proof import (
+from python_rekor_monitor.merkle_proof import (
     DefaultHasher,
     RootMismatchError,
     compute_leaf_hash,
     verify_consistency,
     verify_inclusion,
 )
-from util import extract_public_key, verify_artifact_signature
+from python_rekor_monitor.util import extract_public_key, verify_artifact_signature
 
 REKOR_BASE_URL = "https://rekor.sigstore.dev/api/v1"
 REQUEST_TIMEOUT = 10  # seconds
