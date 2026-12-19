@@ -47,7 +47,7 @@ jobs:
           python -m venv .sbom-venv
           .sbom-venv/bin/pip install dist/*.whl
           .sbom-venv/bin/pip uninstall -y pip
-          poetry run cyclonedx-py environment --output-reproducible -o sbom.cdx.json .sbom-venv
+          poetry run cyclonedx-py environment -o sbom.cdx.json .sbom-venv
 
       - name: Attest SBOM
         uses: actions/attest-sbom@v3
