@@ -1,0 +1,72 @@
+name: CD
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Build, SBOM, attest, release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write        # create the GitHub Release
+      id-token: write        # OIDC token for Sigstore signing of attestations
+      attestations: write    # store attestations on GitHub
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install poetry
+        run: pipx install poetry
+
+      - name: Install dev tools (cyclonedx-py from poetry.lock)
+        run: poetry install --only dev --no-root
+
+      - name: Verify tag matches pyproject version
+        run: |
+          VERSION="$(poetry version --short)"
+          if [ "v${VERSION}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match pyproject version v${VERSION}"
+            exit 1
+          fi
+
+      - name: Build with poetry
+        run: poetry build
+
+      - name: Generate CycloneDX SBOM
+        run: |
+          python -m venv .sbom-venv
+          .sbom-venv/bin/pip install dist/*.whl
+          .sbom-venv/bin/pip uninstall -y pip
+          poetry run cyclonedx-py environment --output-reproducible -o sbom.cdx.json .sbom-venv
+
+      - name: Attest SBOM
+        uses: actions/attest-sbom@v3
+        with:
+          subject-path: "dist/*"
+          sbom-path: "sbom.cdx.json"
+
+      - name: Upload build + SBOM as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ github.ref_name }}
+          path: |
+            dist/*
+            sbom.cdx.json
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*
+            sbom.cdx.json
+          generate_release_notes: true
