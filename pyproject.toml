@@ -1,6 +1,6 @@
 [project]
 name = "python-rekor-monitor-mg8207"
-version = "0.1.0"
+version = "0.2.0"
 description = "Command-line monitor and verifier for the Sigstore Rekor transparency log"
 authors = [{ name = "mgnyu" , email = "mg8207@nyu.edu"}]
 readme = "README.md"
