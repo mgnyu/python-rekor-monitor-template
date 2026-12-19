@@ -1,5 +1,9 @@
 # Python Rekor Monitor
 
+[![CI](https://github.com/mgnyu/python-rekor-monitor-template/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mgnyu/python-rekor-monitor-template/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mgnyu/python-rekor-monitor-template/badge)](https://scorecard.dev/viewer/?uri=github.com/mgnyu/python-rekor-monitor-template)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18402/badge)](https://www.bestpractices.dev/projects/18402)
+
 A command-line tool that checks the [Sigstore Rekor](https://docs.sigstore.dev/logging/overview/) transparency log. It can:
 
 - **Fetch the latest checkpoint** (signed tree head) from the public Rekor instance.
